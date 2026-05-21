@@ -1,0 +1,236 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Inter:wght@100;200;300;400&family=Montserrat:wght@200;300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-obsidian: #000000;
+    --color-presence: #e5e5e5;
+    --color-desire: #d4af37;
+    --color-excess: #8b0000;
+
+    --font-oracle: 'Cinzel', serif;
+    --font-architect: 'Montserrat', sans-serif;
+    --font-whisper: 'Inter', sans-serif;
+
+    /* Interactive / dynamic values adjusted by JS */
+    --film-grain-opacity: 0.03;
+    --chromatic-aberration: 0px;
+    --time-dilation: 1s;
+    --grid-displacement: 0px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--color-obsidian);
+    color: var(--color-presence);
+    font-family: var(--font-architect);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button, a, [data-interactive], [role="button"] {
+    cursor: pointer !important;
+  }
+
+  /* Lenis smooth scrolling rules */
+  html.lenis {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overflow: clip;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  .lenis.lenis-scrolling iframe {
+    pointer-events: none;
+  }
+
+  /* Structural Negative Space Layouts */
+  .invisible-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.5rem;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    opacity: 0.02;
+    z-index: 1;
+    transform: translate(var(--grid-displacement), var(--grid-displacement));
+    transition: transform 0.3s ease;
+  }
+
+  .invisible-grid div {
+    border-right: 1px solid var(--color-presence);
+    height: 100%;
+  }
+
+  /* Hide default scrollbars for immersive cinema */
+  ::-webkit-scrollbar {
+    width: 0px;
+    background: transparent;
+  }
+}
+
+/* Cinematic film grain overlay */
+.film-grain {
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  right: -50%;
+  bottom: -50%;
+  width: 200%;
+  height: 200%;
+  background: transparent;
+  background-image: 
+    radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 0),
+    radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 0);
+  background-size: 4px 4px, 7px 7px;
+  background-position: 0 0, 1px 1px;
+  opacity: var(--film-grain-opacity);
+  pointer-events: none;
+  z-index: 9999;
+  animation: grain-dance 8s steps(10) infinite;
+  transition: opacity 1s ease;
+}
+
+@keyframes grain-dance {
+  0%, 100% { transform:translate(0, 0); }
+  10% { transform:translate(-2%, -2%); }
+  20% { transform:translate(-4%, 4%); }
+  30% { transform:translate(2%, -4%); }
+  40% { transform:translate(-2%, 2%); }
+  50% { transform:translate(-4%, -2%); }
+  60% { transform:translate(4%, 4%); }
+  70% { transform:translate(2%, -2%); }
+  80% { transform:translate(-2%, 4%); }
+  95% { transform:translate(2%, 2%); }
+}
+
+/* Static Pulse overlays for Collapse states */
+.static-pulse {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.03);
+  mix-blend-mode: difference;
+  pointer-events: none;
+  z-index: 9990;
+  display: none;
+}
+
+.static-pulse.active {
+  display: block;
+  animation: static-flicker 0.15s infinite;
+}
+
+@keyframes static-flicker {
+  0% { opacity: 0.1; }
+  50% { opacity: 0.4; }
+  100% { opacity: 0.2; }
+}
+
+/* Glassmorphism layouts */
+.glass-container {
+  background: rgba(8, 8, 8, 0.4);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(229, 229, 229, 0.05);
+}
+
+.glass-accent {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.05) 0%, rgba(0, 0, 0, 0) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+}
+
+/* Chrome reflection smeared visual base */
+.chrome-reflection {
+  background: linear-gradient(
+    135deg,
+    rgba(229, 229, 229, 0.08) 0%,
+    rgba(192, 192, 192, 0.02) 40%,
+    rgba(212, 175, 55, 0.04) 60%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  position: relative;
+  overflow: hidden;
+}
+
+.chrome-reflection::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.06) 50%,
+    transparent 100%
+  );
+  transition: transform 0.8s ease;
+}
+
+.chrome-reflection:hover::after {
+  transform: translateX(250%);
+}
+
+/* Cinematic shake animation */
+@keyframes screenshake {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  10% { transform: translate(-2px, -1px) rotate(-0.5deg); }
+  20% { transform: translate(-3px, 0px) rotate(0.5deg); }
+  30% { transform: translate(0px, 2px) rotate(0deg); }
+  40% { transform: translate(1px, -1px) rotate(0.5deg); }
+  50% { transform: translate(-1px, 2px) rotate(-0.5deg); }
+  60% { transform: translate(-3px, 1px) rotate(0deg); }
+  70% { transform: translate(2px, 1px) rotate(-0.5deg); }
+  80% { transform: translate(-1px, -1px) rotate(0.5deg); }
+  90% { transform: translate(2px, 2px) rotate(0deg); }
+}
+
+.animate-screenshake {
+  animation: screenshake 0.4s cubic-bezier(.36,.07,.19,.97) both infinite;
+}
+
+/* Cinematic instant lightning flash */
+@keyframes lightning-flash {
+  0%, 100% { opacity: 0; }
+  10%, 30% { opacity: 0.85; background-color: #ffffff; }
+  20%, 40% { opacity: 0.1; }
+  50% { opacity: 0.6; background-color: #d4af37; }
+  60% { opacity: 0; }
+}
+
+.animate-lightning-flash {
+  animation: lightning-flash 0.8s ease-out both;
+}
+
+/* Critical warning border alert pulse */
+@keyframes border-red-glitch {
+  0%, 100% { border-color: rgba(139, 0, 0, 0.2); }
+  50% { border-color: rgba(255, 0, 0, 0.9); box-shadow: 0 0 15px rgba(255, 0, 0, 0.4); }
+}
+
+.animate-border-red-glitch {
+  animation: border-red-glitch 0.5s infinite;
+}
+
